@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="WON4ZY — Siber güvenlik, yazılım ve teknoloji.">
+  <title>WON4ZY | Siber Güvenlik</title>
+  <style>
+    :root{--red:#ff263f;--red2:#a30e25;--bg:#070707;--panel:rgba(15,15,17,.88);--muted:#aaa}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#f4f4f4;overflow-x:hidden}
+    #matrix{position:fixed;inset:0;width:100%;height:100%;z-index:-3;opacity:.19}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 35%,transparent 0%,#050505 76%),linear-gradient(180deg,rgba(0,0,0,.3),#050505 90%);pointer-events:none}
+    .scanlines{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.07;background:repeating-linear-gradient(to bottom,transparent 0 3px,#fff 4px,transparent 5px)}
+    header{position:fixed;top:0;left:0;width:100%;z-index:10;background:rgba(5,5,5,.83);backdrop-filter:blur(12px);border-bottom:1px solid #65101e}
+    nav{max-width:1120px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:900;letter-spacing:4px;font-size:25px;color:var(--red);text-shadow:0 0 15px #e21b39}
+    .links{display:flex;gap:25px}.links a{color:#ddd;text-decoration:none;font-size:13px;transition:.2s}.links a:hover{color:var(--red)}
+    .menu{display:none;background:none;border:1px solid #752033;color:white;border-radius:7px;padding:8px 11px;font-size:20px}
+    .hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 20px 70px;position:relative;isolation:isolate}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.55),rgba(0,0,0,.92)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1800&q=85') center/cover;opacity:.42;filter:grayscale(1) contrast(1.2)}
+    .hero-inner{max-width:850px}
+    .eyebrow{display:inline-block;border:1px solid #8d172b;color:#ff7585;padding:8px 13px;border-radius:3px;font-size:11px;letter-spacing:3px;margin-bottom:24px;background:#19070b}
+    h1{font-size:clamp(58px,12vw,112px);letter-spacing:clamp(5px,2vw,17px);color:#fff;text-shadow:0 0 12px #ff1738,0 0 38px #b20c2c;margin-bottom:12px}
+    .subtitle{color:#ff5269;letter-spacing:4px;font-size:clamp(12px,2vw,16px);margin-bottom:22px}
+    .intro{color:#bbb;line-height:1.8;max-width:650px;margin:0 auto 30px;font-size:15px}
+    .actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:13px 22px;text-decoration:none;font-size:12px;letter-spacing:1.5px;font-weight:bold;border:1px solid var(--red);color:#fff;border-radius:4px;transition:.25s}
+    .btn.primary{background:var(--red);color:#090909;box-shadow:0 0 20px #ff263f42}.btn:hover{transform:translateY(-3px);box-shadow:0 0 22px #ff263f70}
+    .terminal{max-width:720px;margin:35px auto 0;text-align:left;border:1px solid #65101e;border-radius:8px;background:rgba(5,5,5,.88);box-shadow:0 0 35px #8b10251c;overflow:hidden}
+    .term-top{padding:11px 14px;background:#17090d;border-bottom:1px solid #4d101c;color:#d9a0a8;font-size:11px;letter-spacing:1px}
+    .dots{color:#ff334d;margin-right:9px}.term-body{padding:17px;font:12px/2.1 Consolas,monospace;color:#b9b9b9}.prompt{color:#ff3b54}.success{color:#78d69a}
+    section.content{max-width:1080px;margin:auto;padding:90px 22px}
+    .section-tag{color:var(--red);font-size:11px;letter-spacing:3px;margin-bottom:12px}
+    h2{font-size:clamp(28px,5vw,42px);margin-bottom:15px}
+    .section-desc{color:var(--muted);line-height:1.8;max-width:700px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:32px}
+    .card{background:var(--panel);border:1px solid #40101a;border-radius:8px;padding:25px;transition:.25s}
+    .card:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 8px 30px #e21b3915}
+    .card .icon{font-size:25px;color:var(--red);margin-bottom:17px}.card h3{font-size:17px;margin-bottom:10px}.card p{font-size:13px;color:#aaa;line-height:1.7}
+    .about{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}
+    .visual{min-height:280px;border:1px solid #5e1422;border-radius:9px;background:linear-gradient(145deg,#260812,#090909 65%);display:grid;place-items:center;position:relative;overflow:hidden}
+    .visual:after{content:"W";font-size:190px;font-weight:900;color:#ff263f12;text-shadow:0 0 35px #ff263f}
+    .visual-label{position:absolute;bottom:18px;left:18px;color:#ff7585;font:11px Consolas,monospace;letter-spacing:2px}
+    .contact{border:1px solid #641526;border-radius:9px;background:linear-gradient(135deg,#18080d,#090909);padding:35px;text-align:center}
+    .contact p{color:#aaa;line-height:1.8;margin:10px auto 22px;max-width:600px}
+    footer{border-top:1px solid #40101a;text-align:center;padding:25px;color:#777;font-size:11px;letter-spacing:1px}
+    footer strong{color:var(--red)}
+    @media(max-width:720px){.links{display:none;position:absolute;top:62px;left:0;width:100%;padding:20px;background:#090909;border-bottom:1px solid #65101e;flex-direction:column;gap:18px}.links.open{display:flex}.menu{display:block}.cards{grid-template-columns:1fr}.about{grid-template-columns:1fr}.hero{min-height:95vh}.intro{font-size:14px}nav{padding:14px 18px}}
+  </style>
+</head>
+<body>
+  <canvas id="matrix" aria-hidden="true"></canvas><div class="scanlines"></div>
+  <header><nav>
+    <a class="brand" href="#anasayfa" style="text-decoration:none">WON4ZY</a>
+    <button class="menu" id="menuBtn" aria-label="Menüyü aç">☰</button>
+    <div class="links" id="navLinks">
+      <a href="#anasayfa">Ana Sayfa</a><a href="#hakkimizda">Hakkımızda</a><a href="#alanlar">Çalışma Alanları</a><a href="#projeler">Projeler</a><a href="#iletisim">İletişim</a>
+    </div>
+  </nav></header>
+
+  <main>
+    <section class="hero" id="anasayfa"><div class="hero-inner">
+      <div class="eyebrow">DİJİTAL DÜNYAYA HOŞ GELDİN</div>
+      <h1>WON4ZY</h1>
+      <div class="subtitle">SİBER GÜVENLİK • YAZILIM • TEKNOLOJİ</div>
+      <p class="intro">Teknolojiyi keşfet, güvenliği öğren ve dijital dünyada üret. WON4ZY; yazılım geliştirme ve savunma odaklı siber güvenlik çalışmalarına odaklanan kişisel bir platformdur.</p>
+      <div class="actions"><a class="btn primary" href="#hakkimizda">KEŞFET</a><a class="btn" href="#alanlar">ÇALIŞMA ALANLARI</a></div>
+      <div class="terminal">
+        <div class="term-top"><span class="dots">● ● ●</span> WON4ZY — GÜVENLİ OTURUM</div>
+        <div class="term-body">
+          <div><span class="prompt">visitor@won4zy:~$</span> platformu başlat</div>
+          <div class="success">[OK] Arayüz hazır.</div>
+          <div class="success">[OK] Güvenli geliştirme alanı yüklendi.</div>
+          <div><span class="prompt">visitor@won4zy:~$</span> <span id="cursor">_</span></div>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="content about" id="hakkimizda">
+      <div><div class="section-tag">01 / HAKKIMIZDA</div><h2>Dijital dünyayı <span style="color:var(--red)">keşfet.</span></h2>
+        <p class="section-desc">WON4ZY; teknoloji, yazılım ve siber güvenlik alanlarında öğrenme, geliştirme ve bilgi paylaşımı için tasarlanmış bir platformdur. Çalışmalarımızda etik ilkelere, gizliliğe ve yalnızca izinli sistemlerde güvenlik testlerine önem veriyoruz.</p>
+      </div>
+      <div class="visual"><div class="visual-label">WON4ZY // DIGITAL LAB</div></div>
+    </section>
+
+    <section class="content" id="alanlar">
+      <div class="section-tag">02 / ÇALIŞMA ALANLARI</div><h2>Odak noktalarımız</h2>
+      <p class="section-desc">Dijital becerileri geliştirmek için keşfettiğimiz başlıca alanlar.</p>
+      <div class="cards">
+        <article class="card"><div class="icon">⌘</div><h3>Siber Güvenlik</h3><p>Güvenlik farkındalığı, temel savunma yöntemleri ve izinli test süreçleri.</p></article>
+        <article class="card"><div class="icon">⌨</div><h3>Yazılım Geliştirme</h3><p>Web teknolojileri, programlama ve kullanışlı dijital projeler üretme.</p></article>
+        <article class="card"><div class="icon">◈</div><h3>Araştırma ve Öğrenme</h3><p>Teknolojik gelişmeleri takip etme, dokümantasyon ve bilgi paylaşımı.</p></article>
+      </div>
+    </section>
+
+    <section class="content" id="projeler">
+      <div class="section-tag">03 / PROJELER</div><h2>Üretmeye devam.</h2>
+      <p class="section-desc">Yeni çalışmalar ve projeler burada paylaşılacak. Bu alanı kendi projelerinle güncelleyebilirsin.</p>
+      <div class="cards"><article class="card"><div class="icon">▣</div><h3>Web Projeleri</h3><p>Web arayüzleri ve kişisel geliştirme çalışmaları.</p></article><article class="card"><div class="icon">◎</div><h3>Güvenlik Notları</h3><p>Öğrenme amaçlı güvenlik notları ve savunma rehberleri.</p></article><article class="card"><div class="icon">⌁</div><h3>Yakında</h3><p>Yeni projeler eklendikçe bu bölüm güncellenecek.</p></article></div>
+    </section>
+
+    <section class="content" id="iletisim"><div class="contact">
+      <div class="section-tag">04 / İLETİŞİM</div><h2>Bir fikrin mi var?</h2>
+      <p>İş birliği, öneri veya proje hakkında iletişim bilgilerini buraya ekleyebilirsin.</p>
+      <a class="btn primary" href="mailto:iletisim@example.com">E-POSTA GÖNDER</a>
+    </div></section>
+  </main>
+  <footer>© <span id="year"></span> <strong>WON4ZY</strong> — Tüm hakları saklıdır.</footer>
+  <script>
+    // Mobil menü
+    const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    // Dekoratif Matrix yağmuru — arka plan animasyonu
+    const canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d');
+    const chars='01アイウエオカキクケコサシスセソタチツテト';
+    let columns,drops,fontSize=14;
+    function resize(){canvas.width=innerWidth;canvas.height=innerHeight;columns=Math.ceil(canvas.width/fontSize);drops=Array(columns).fill(1)}
+    function draw(){ctx.fillStyle='rgba(0,0,0,0.075)';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#e51c3b';ctx.font=fontSize+'px monospace';for(let i=0;i<drops.length;i++){const ch=chars[Math.floor(Math.random()*chars.length)];ctx.fillText(ch,i*fontSize,drops[i]*fontSize);if(drops[i]*fontSize>canvas.height&&Math.random()>.975)drops[i]=0;drops[i]++}}
+    addEventListener('resize',resize);resize();setInterval(draw,55);
+    // Terminal imleci
+    setInterval(()=>{const c=document.getElementById('cursor');if(c)c.style.opacity=c.style.opacity==='0'?'1':'0'},500);
+  </script>
+</body>
+</html>
